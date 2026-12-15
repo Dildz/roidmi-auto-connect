@@ -1,0 +1,67 @@
+# Builds, signs and publishes the APK when a version tag (v1.2.3) is pushed.
+# Everything happens here in the open, so anyone can see what the APK was built from,
+# and the provenance attestation lets them check a download against this run.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write     # create the release
+  id-token: write     # sign the attestation
+  attestations: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: The tag has to match versionName
+        run: |
+          declared=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          if [ "v$declared" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag is $GITHUB_REF_NAME but app/build.gradle.kts says $declared." >&2
+            exit 1
+          fi
+
+      - name: Build the signed APK
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          export RELEASE_KEYSTORE="$RUNNER_TEMP/release.jks"
+          echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > "$RELEASE_KEYSTORE"
+          ./gradlew assembleRelease --no-daemon
+          rm "$RELEASE_KEYSTORE"
+          mkdir out
+          cp app/build/outputs/apk/release/app-release.apk "out/roidmi-auto-connect-$GITHUB_REF_NAME.apk"
+
+      - name: The APK has to be signed with the published key
+        run: |
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$apksigner" verify --print-certs out/*.apk | tee certs.txt
+          grep -q "SHA-256 digest: 9f77adf58e2e4d7549952b81e145aa872bd13d5dba10be33614de21588b5c8ed" certs.txt
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: out/*.apk
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          sha256sum *.apk > SHA256SUMS.txt
+          notes="../.github/release-notes/$GITHUB_REF_NAME.md"
+          { cat "$notes"; printf '\n## SHA-256\n\n```\n'; cat SHA256SUMS.txt; printf '```\n'; } > notes.md
+          gh release create "$GITHUB_REF_NAME" *.apk SHA256SUMS.txt \
+            --title "Roidmi Auto-Connect $GITHUB_REF_NAME" --notes-file notes.md

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Roidmi Auto-Connect</string>
+    <string name="tile_label">Roidmi</string>
+    <string name="service_description">Connects the Roidmi FM transmitter when one of your picked apps opens. It only learns which of those apps came to the front. It can\'t read anything on screen.</string>
+</resources>
