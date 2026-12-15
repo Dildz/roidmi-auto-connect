@@ -6,6 +6,12 @@ This is a small Android app that does the one job. When you open an app you've p
 
 It works with any paired Bluetooth audio device you pick in the app, so it should help with other transmitters that have the same habit. No ads, no tracking, no internet permission.
 
+<p>
+  <img src="screenshots/1-nearby-devices.jpg" width="250" alt="Asking for the Nearby devices permission">
+  <img src="screenshots/2-setup.jpg" width="250" alt="Setup screen with the transmitter, trigger apps and accessibility steps">
+  <img src="screenshots/3-done.jpg" width="250" alt="Setup finished: service on, battery unrestricted, tile added">
+</p>
+
 ## What to expect
 
 - In my car the Roidmi connects about 2 seconds after I open Maps or Spotify.
@@ -33,7 +39,7 @@ Every release is built by [GitHub Actions](.github/workflows/release.yml) from t
 2. Open the app and tap **Allow Nearby devices**. Pick your transmitter from the paired devices list.
 3. Tap **+ Add apps** and choose the apps that should trigger a connect.
 4. Tap **Accessibility settings** in the app and find Roidmi Auto-Connect (on Samsung it's under **Installed apps**). The app uses accessibility only to see which app comes to the front. It doesn't read the screen.
-5. It's probably greyed out, because Android restricts accessibility for sideloaded apps. Tap it anyway and dismiss the "Restricted setting" message. Then go to Settings > Apps > Roidmi Auto-Connect > ⋮ > **Allow restricted settings**. That menu item only appears after you've seen the message. Go back and turn Roidmi Auto-Connect on.
+5. It will be greyed out, because Android restricts accessibility for sideloaded apps. That's expected: tap it anyway and dismiss the "Restricted setting" message. Then go to Settings > Apps > Roidmi Auto-Connect > ⋮ > **Allow restricted settings**. That menu item only appears after you've seen the message. Go back and turn Roidmi Auto-Connect on.
 6. Tap **Allow unrestricted** under Battery. On Samsung, also add the app to **Never sleeping apps** (Settings > Battery > Background usage limits), or One UI may freeze it.
 7. Tap **Add tile** to put the Roidmi tile in Quick Settings. On One UI you can stretch it to 2x1 in the edit screen (pencil icon), so it shows "Connected" or "Not connected".
 
