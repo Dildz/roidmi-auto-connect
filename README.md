@@ -33,15 +33,29 @@ Every release is built by [GitHub Actions](.github/workflows/release.yml) from t
 2. Open the app and tap **Allow Nearby devices**. Pick your transmitter from the paired devices list.
 3. Tap **+ Add apps** and choose the apps that should trigger a connect.
 4. Tap **Accessibility settings** in the app and find Roidmi Auto-Connect (on Samsung it's under **Installed apps**). The app uses accessibility only to see which app comes to the front. It doesn't read the screen.
-5. It will be greyed out, because Android restricts accessibility for sideloaded apps. That's expected: tap it anyway and close the message ("App was denied access" on Samsung, "Restricted setting" on other phones). Then go to Settings > Apps > Roidmi Auto-Connect > ⋮ > **Allow restricted settings**. That menu item only appears after you've seen the message. Go back and turn Roidmi Auto-Connect on.
-6. Tap **Allow unrestricted** under Battery. On Samsung, also add the app to **Never sleeping apps** (Settings > Battery > Background usage limits), or One UI may freeze it.
-7. Tap **Add tile** to put the Roidmi tile in Quick Settings. On One UI you can stretch it to 2x1 in the edit screen (pencil icon), so it shows "Connected" or "Not connected".
+5. It will be greyed out, because Android restricts accessibility for sideloaded apps. That's expected: tap it anyway and close the message ("App was denied access" on Samsung, "Restricted setting" on other phones).
 
-| 5. Tap the greyed-out entry | 5. Allow restricted settings | 5. Turn the service on |
-|:-:|:-:|:-:|
-| <img src="screenshots/1-restricted-setting.jpg" width="230" alt="Greyed-out entry and the App was denied access message"> | <img src="screenshots/2-allow-restricted-settings.jpg" width="230" alt="App info menu with Allow restricted settings"> | <img src="screenshots/3-allow-accessibility.jpg" width="230" alt="Allow full control prompt"> |
-| **6. Battery unrestricted** | **7. Add the tile** | **Done** |
-| <img src="screenshots/4-battery-unrestricted.jpg" width="230" alt="Stop optimising battery usage prompt"> | <img src="screenshots/5-add-tile.jpg" width="230" alt="Add this button prompt for the Roidmi tile"> | <img src="screenshots/6-done.jpg" width="230" alt="Finished setup: service on, battery unrestricted, tile added"> |
+   <img src="screenshots/1-restricted-setting.jpg" width="230" alt="Greyed-out entry and the App was denied access message">
+
+6. Go to Settings > Apps > Roidmi Auto-Connect > ⋮ > **Allow restricted settings**. That menu item only appears after you've seen the message in step 5.
+
+   <img src="screenshots/2-allow-restricted-settings.jpg" width="230" alt="App info menu with Allow restricted settings">
+
+7. Go back to Accessibility, turn Roidmi Auto-Connect on and tap **Allow**.
+
+   <img src="screenshots/3-allow-accessibility.jpg" width="230" alt="Allow full control prompt">
+
+8. Tap **Allow unrestricted** under Battery and tap **OK**. On Samsung, also add the app to **Never sleeping apps** (Settings > Battery > Background usage limits), or One UI may freeze it.
+
+   <img src="screenshots/4-battery-unrestricted.jpg" width="230" alt="Stop optimising battery usage prompt">
+
+9. Tap **Add tile** and **Add** to put the Roidmi tile in Quick Settings. On One UI you can stretch it to 2x1 in the edit screen (pencil icon), so it shows "Connected" or "Not connected".
+
+   <img src="screenshots/5-add-tile.jpg" width="230" alt="Add this button prompt for the Roidmi tile">
+
+When everything is set up, the app looks like this:
+
+<img src="screenshots/6-done.jpg" width="230" alt="Finished setup: service on, battery unrestricted, tile added">
 
 Android's Advanced Protection Mode blocks accessibility services that aren't accessibility tools, so leave it off.
 
