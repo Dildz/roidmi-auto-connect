@@ -9,7 +9,7 @@ It works with any paired Bluetooth audio device you pick in the app, so it shoul
 ## What to expect
 
 - In my car the Roidmi connects about 2 seconds after I open Maps or Spotify.
-- If the Roidmi is off (you opened Spotify at home), the app tries twice, about 30 seconds in total, then leaves it alone for 30 seconds.
+- If the Roidmi is off (you opened Spotify at home), the app tries once (about 13 seconds), then leaves it alone for 30 seconds.
 - Tested on a Samsung Galaxy A36 5G with Android 17 (One UI 9). It needs Android 12 or newer. Other phones should work, but I haven't tried them.
 
 ## Install
@@ -63,7 +63,7 @@ Android's Advanced Protection Mode blocks accessibility services that aren't acc
 
 - **Trigger:** an accessibility service that only gets told when one of your picked apps comes to the front. Android does the filtering, so the app doesn't poll and uses almost no battery. Clearing all apps from recents doesn't stop it.
 - **Connect:** calls Android's hidden `BluetoothA2dp.connect()` through reflection. It needs only the Nearby devices permission, and works on Android 17 with a current targetSdk (37).
-- **Retries:** up to 2 attempts, the second 5 seconds after the first fails, then a 30 second cooldown for app triggers. The tile ignores the cooldown.
+- **Retries:** none. Each failed attempt makes One UI show a "couldn't connect" popup, so the app tries once, then a 30 second cooldown for app triggers. The tile ignores the cooldown. The "connected" / "couldn't connect" popups are Samsung's own and an app can't hide them.
 - **Log:** triggers, attempts, results and the Roidmi connecting or dropping go to `events.log`, capped at 128 KB. With USB debugging on you can read it with `adb pull /sdcard/Android/data/com.dildz.roidmiautoconnect/files/`.
 
 ## Building it yourself

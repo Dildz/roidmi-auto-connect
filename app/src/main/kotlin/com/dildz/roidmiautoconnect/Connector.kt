@@ -22,19 +22,18 @@ import java.util.Locale
  * Connects the Roidmi over A2DP, using the hidden connect()/disconnect() by reflection
  * (proven on the A36 by the spike, see docs/research.md).
  *
- * Up to 2 attempts. Each one waits for the stack to finish (~2 s when the Roidmi is on, ~13 s
- * paging when it's off), the second starts 5 s after the first fails, then automatic triggers
- * are ignored for 30 s. Manual taps (tile, button) skip the cooldown.
+ * One attempt: it waits for the stack to finish (~2 s when the Roidmi is on, ~13 s paging when
+ * it's off), then after a failure automatic triggers are ignored for 30 s. Manual taps (tile,
+ * button) skip the cooldown. Each failed attempt makes One UI show a "couldn't connect" toast,
+ * which is why there's no retry.
  *
  * Everything runs on the main thread, so there's no locking.
  */
 @SuppressLint("MissingPermission") // every Bluetooth call is in try/catch for SecurityException
 object Connector {
   private const val TAG = "RoidmiConnector"
-  private const val ATTEMPTS = 2
-  private const val GAP_MS = 5_000L
   private const val COOLDOWN_MS = 30_000L
-  private const val MAX_WAIT_MS = 30_000L // cap per attempt in case the state sticks at "connecting"
+  private const val MAX_WAIT_MS = 30_000L // cap on the attempt in case the state sticks at "connecting"
 
   private val main = Handler(Looper.getMainLooper())
   private lateinit var app: Context
@@ -43,7 +42,7 @@ object Connector {
   private var pending: (() -> Unit)? = null
   private var cooldownUntil = 0L
 
-  /** True while attempts are running. */
+  /** True while the attempt is running. */
   var busy = false
     private set(value) {
       field = value
@@ -159,7 +158,7 @@ object Connector {
     }
     log("$why: connecting")
     busy = true
-    attempt(1)
+    attempt()
   }
 
   fun disconnect(context: Context) {
@@ -169,29 +168,25 @@ object Connector {
     main.postDelayed(::notifyChange, 800)
   }
 
-  private fun attempt(n: Int) {
+  private fun attempt() {
     if (isConnected()) return done(true)
     val ok = callHidden("connect")
-    log("attempt $n: connect() returned $ok")
-    if (ok != true) return next(n)
-    awaitResult(n, SystemClock.elapsedRealtime())
+    log("connect() returned $ok")
+    if (ok != true) return done(false)
+    awaitResult(SystemClock.elapsedRealtime())
   }
 
   // ponytail: 1 s state poll, only while an attempt is running (seconds per trip).
   // Switch to the A2DP state broadcast if this ever runs often enough to matter.
-  private fun awaitResult(n: Int, startedAt: Long) {
+  private fun awaitResult(startedAt: Long) {
     main.postDelayed({
       val waited = SystemClock.elapsedRealtime() - startedAt
       when {
         isConnected() -> done(true)
-        state() == BluetoothProfile.STATE_CONNECTING && waited < MAX_WAIT_MS -> awaitResult(n, startedAt)
-        else -> next(n)
+        state() == BluetoothProfile.STATE_CONNECTING && waited < MAX_WAIT_MS -> awaitResult(startedAt)
+        else -> done(isConnected())
       }
     }, 1_000)
-  }
-
-  private fun next(n: Int) {
-    if (n < ATTEMPTS) main.postDelayed({ attempt(n + 1) }, GAP_MS) else done(isConnected())
   }
 
   private fun done(connected: Boolean) {

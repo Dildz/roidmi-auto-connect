@@ -10,8 +10,8 @@ android {
     applicationId = "com.dildz.roidmiautoconnect"
     minSdk = 31
     targetSdk = 37
-    versionCode = 1
-    versionName = "1.0.0"
+    versionCode = 2
+    versionName = "1.0.1"
   }
   // Release signing comes from CI secrets (see .github/workflows/release.yml). Without them a
   // local release build is left unsigned, which is fine for checking that it builds.
