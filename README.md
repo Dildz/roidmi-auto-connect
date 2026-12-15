@@ -15,8 +15,9 @@ It works with any paired Bluetooth audio device you pick in the app, so it shoul
 ## Install
 
 1. Download `roidmi-auto-connect-vX.Y.Z.apk` from the [latest release](../../releases/latest).
-2. Open it. Android asks you to allow installs from your browser or file manager the first time. Play Protect may warn that it doesn't know the app, because it isn't on the Play Store. Tap **More details > Install anyway**.
-3. Updates install over the top of the old version, and your settings stay.
+2. Pause Play Protect. It blocks any app installed from a browser or file manager that uses an accessibility service, and shows "App blocked to protect your device". This app needs accessibility to see when Maps or Spotify opens, so it gets blocked. Open the **Play Store**, tap your profile picture > **Play Protect** > ⚙ > **Scan apps with Play Protect**, and choose **Pause**. Scanning turns itself back on after 24 hours.
+3. Open the APK. Android asks you to allow installs from your browser or file manager the first time.
+4. Updates install over the top of the old version and keep your settings, but Play Protect blocks them too, so pause it again first.
 
 ### Checking the APK (optional)
 
@@ -31,7 +32,7 @@ Every release is built by [GitHub Actions](.github/workflows/release.yml) from t
 1. Pair the Roidmi in Bluetooth settings first, with **Media audio** on. Leave Bluetooth on, because the app doesn't turn it on for you.
 2. Open the app and tap **Allow Nearby devices**. Pick your transmitter from the paired devices list.
 3. Tap **+ Add apps** and choose the apps that should trigger a connect.
-4. Go to Settings > Apps > Roidmi Auto-Connect > ⋮ > **Allow restricted settings**. Android blocks accessibility services for apps installed from a downloaded APK until you do this, and the switch in the next step stays greyed out.
+4. Go to Settings > Apps > Roidmi Auto-Connect > ⋮ > **Allow restricted settings**. Android blocks accessibility services for sideloaded apps until you do this, and the switch in the next step stays greyed out. If the option isn't in the menu, your phone doesn't restrict the app and you can skip this step.
 5. Tap **Accessibility settings** in the app and turn Roidmi Auto-Connect on. The app uses accessibility only to see which app comes to the front. It doesn't read the screen.
 6. Tap **Allow unrestricted** under Battery. On Samsung, also add the app to **Never sleeping apps** (Settings > Battery > Background usage limits), or One UI may freeze it.
 7. Tap **Add tile** to put the Roidmi tile in Quick Settings. On One UI you can stretch it to 2x1 in the edit screen (pencil icon), so it shows "Connected" or "Not connected".
