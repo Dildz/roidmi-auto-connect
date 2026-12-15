@@ -32,8 +32,8 @@ Every release is built by [GitHub Actions](.github/workflows/release.yml) from t
 1. Pair the Roidmi in Bluetooth settings first, with **Media audio** on. Leave Bluetooth on, because the app doesn't turn it on for you.
 2. Open the app and tap **Allow Nearby devices**. Pick your transmitter from the paired devices list.
 3. Tap **+ Add apps** and choose the apps that should trigger a connect.
-4. Go to Settings > Apps > Roidmi Auto-Connect > ⋮ > **Allow restricted settings**. Android blocks accessibility services for sideloaded apps until you do this, and the switch in the next step stays greyed out. If the option isn't in the menu, your phone doesn't restrict the app and you can skip this step.
-5. Tap **Accessibility settings** in the app and turn Roidmi Auto-Connect on. The app uses accessibility only to see which app comes to the front. It doesn't read the screen.
+4. Tap **Accessibility settings** in the app and find Roidmi Auto-Connect (on Samsung it's under **Installed apps**). The app uses accessibility only to see which app comes to the front. It doesn't read the screen.
+5. It's probably greyed out, because Android restricts accessibility for sideloaded apps. Tap it anyway and dismiss the "Restricted setting" message. Then go to Settings > Apps > Roidmi Auto-Connect > ⋮ > **Allow restricted settings**. That menu item only appears after you've seen the message. Go back and turn Roidmi Auto-Connect on.
 6. Tap **Allow unrestricted** under Battery. On Samsung, also add the app to **Never sleeping apps** (Settings > Battery > Background usage limits), or One UI may freeze it.
 7. Tap **Add tile** to put the Roidmi tile in Quick Settings. On One UI you can stretch it to 2x1 in the edit screen (pencil icon), so it shows "Connected" or "Not connected".
 

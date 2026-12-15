@@ -221,9 +221,17 @@ class MainActivity : ComponentActivity() {
       HorizontalDivider()
 
       Section("Auto-connect service") {
-        Text(if (serviceOn) "On" else "Off. Turn on Roidmi Auto-Connect in Accessibility settings.")
-        OutlinedButton(onClick = { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }) {
-          Text("Accessibility settings")
+        if (serviceOn) {
+          Text("On")
+        } else {
+          Text("Off. Android restricts this for sideloaded apps, so it takes three steps:")
+          Text("1. Tap Accessibility settings, find Roidmi Auto-Connect (Samsung: under Installed apps) and try to turn it on. If it's greyed out, tap it and dismiss the \"Restricted setting\" message.")
+          OutlinedButton(onClick = { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }) { Text("Accessibility settings") }
+          Text("2. Tap App info, then ⋮ (top right) > Allow restricted settings. That option only appears after step 1.")
+          OutlinedButton(onClick = {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+          }) { Text("App info") }
+          Text("3. Tap Accessibility settings again and turn it on.")
         }
       }
       HorizontalDivider()
