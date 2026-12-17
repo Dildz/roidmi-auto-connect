@@ -19,12 +19,4 @@ object Prefs {
   fun apps(context: Context): Set<String> = of(context).getStringSet(KEY_APPS, null)?.toSet() ?: emptySet()
 
   fun setApps(context: Context, apps: Set<String>) = of(context).edit().putStringSet(KEY_APPS, apps.toSet()).apply()
-
-  const val KEEPALIVE_OFF = "off"
-  const val KEEPALIVE_SINE = "sine"
-  const val KEEPALIVE_NOISE = "noise"
-
-  fun keepAlive(context: Context): String = of(context).getString("keepalive", null) ?: KEEPALIVE_OFF
-
-  fun setKeepAlive(context: Context, mode: String) = of(context).edit().putString("keepalive", mode).apply()
 }
