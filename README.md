@@ -17,7 +17,7 @@ It works with any paired Bluetooth audio device you pick in the app, so it shoul
 1. Download `roidmi-auto-connect-vX.Y.Z.apk` from the [latest release](../../releases/latest).
 2. Pause Play Protect. It blocks any app installed from a browser or file manager that uses an accessibility service, and shows "App blocked to protect your device". This app needs accessibility to see when Maps or Spotify opens, so it gets blocked. Open the **Play Store**, tap your profile picture > **Play Protect** > ⚙ > **Scan apps with Play Protect**, and choose **Pause**. Scanning turns itself back on after 24 hours.
 3. Open the APK. Android asks you to allow installs from your browser or file manager the first time.
-4. Updates install over the top of the old version and keep your settings, but Play Protect blocks them too, so pause it again first.
+4. Updates install over the top of the old version and keep your settings. Play Protect only asks to scan an update first, so there's no need to pause it again.
 
 ### Checking the APK (optional)
 
