@@ -87,6 +87,7 @@ object Connector {
           a2dp = proxy as BluetoothA2dp
           pending?.invoke()
           pending = null
+          if (isConnected()) KeepAlive.start(app) // already connected when the process started
           notifyChange()
         }
 
@@ -111,6 +112,7 @@ object Connector {
           else -> "disconnected"
         }
         log("roidmi: $st")
+        if (st == "connected") KeepAlive.start(app) else KeepAlive.stop()
       }
     }, IntentFilter(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED), Context.RECEIVER_EXPORTED) // sent by the Bluetooth app, not the system, so NOT_EXPORTED never receives it
   }

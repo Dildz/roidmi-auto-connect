@@ -64,6 +64,7 @@ class MainActivity : ComponentActivity() {
   private var connected by mutableStateOf(false)
   private var tileMessage by mutableStateOf<String?>(null)
   private var picking by mutableStateOf(false)
+  private var keepAlive by mutableStateOf(Prefs.KEEPALIVE_OFF)
 
   private val connectorListener: () -> Unit = { refreshConnection() }
 
@@ -104,6 +105,7 @@ class MainActivity : ComponentActivity() {
     granted = hasPermission()
     device = Prefs.device(this)
     apps = Prefs.apps(this)
+    keepAlive = Prefs.keepAlive(this)
     serviceOn = getSystemService(AccessibilityManager::class.java)
       .getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
       .any { it.resolveInfo.serviceInfo.packageName == packageName }
@@ -217,6 +219,28 @@ class MainActivity : ComponentActivity() {
             }
           }
         Button(onClick = { picking = true }) { Text("+ Add apps") }
+      }
+      HorizontalDivider()
+
+      Section("Keep-alive (test)") {
+        Text("Plays an inaudible signal while connected, so Maps prompts aren't delayed.", style = MaterialTheme.typography.bodySmall)
+        listOf(
+          Prefs.KEEPALIVE_OFF to "Off",
+          Prefs.KEEPALIVE_SINE to "10 Hz tone",
+          Prefs.KEEPALIVE_NOISE to "Noise",
+        ).forEach { (mode, label) ->
+          Row(
+            Modifier.fillMaxWidth().selectable(selected = mode == keepAlive, role = Role.RadioButton) {
+              Prefs.setKeepAlive(this@MainActivity, mode)
+              keepAlive = mode
+              if (connected) KeepAlive.start(this@MainActivity) else KeepAlive.stop()
+            },
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            RadioButton(selected = mode == keepAlive, onClick = null)
+            Text(label, Modifier.padding(start = 8.dp))
+          }
+        }
       }
       HorizontalDivider()
 
